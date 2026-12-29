@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Campaign — Graphic Design Case Study</title>
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<style>
+    :root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #f97316;
+  --img-bg: #162033;
+}
+
+body.light-theme {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --muted: #52525b;
+  --accent: #ea580c;
+  --img-bg: #f4f4f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Top Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 60px 0 40px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 740px;
+  margin-bottom: 32px;
+}
+
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.hero-showcase {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.hero-showcase img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+  cursor: zoom-in;
+}
+
+/* Common Section Styles */
+.content-section {
+  padding-top: 64px;
+}
+
+.content-section h2 {
+  font-size: 1.65rem;
+  margin-bottom: 16px;
+}
+
+.hint {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 740px;
+  margin-bottom: 28px;
+}
+
+.clean-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.clean-card.accent-border {
+  border-left: 4px solid var(--accent);
+}
+
+.clean-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+
+.clean-card ul {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.clean-card li {
+  margin-bottom: 10px;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.stat-desc {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* Typography & Design Tokens */
+.decisions-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.token-desc {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+/* Color Chips */
+.color-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.color-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.color-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.color-chip strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.color-chip small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Lightbox Zoom Modal */
+.screen-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screen-modal.open {
+  display: flex;
+}
+
+.modal-img {
+  max-width: 92%;
+  max-height: 90vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #ffffff;
+  font-size: 2.2rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+}
+
+</style>
+<body>
+
+  <!-- Minimal Top Bar -->
+  <header>
+    <nav class="top-bar">
+      <a href="./index.html" class="back-btn">← Back to Portfolio</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <p class="eyebrow">GRAPHIC DESIGN & BRAND VISUAL CASE STUDY</p>
+      <h1>Social Media Campaign — Scroll-Stopping Creatives</h1>
+      <p class="lead">
+        Designing a cohesive, high-engagement social media visual series crafted to capture audience attention within the first 2 seconds of scrolling while maintaining clear brand hierarchy.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">Role</span>
+          <strong>Graphic Designer</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tools</span>
+          <strong>Photoshop, Illustrator, Canva</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Format</span>
+          <strong>1080 × 1080 px / 1080 × 1350 px</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Deliverables</span>
+          <strong>Feed Posts, Story Creatives</strong>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <img src="social-media-design.jpg" alt="Social Media Design Showcase" class="zoomable-screen">
+      </div>
+    </section>
+
+    <!-- 01. Creative Brief & Goal -->
+    <section class="content-section">
+      <h2>01. Creative Brief & Campaign Goal</h2>
+      <div class="grid-2">
+        <div class="clean-card">
+          <h3>🎯 The Objective</h3>
+          <ul>
+            <li><strong>Stop the Scroll:</strong> Stand out in crowded Instagram and Facebook feeds with bold focal imagery.</li>
+            <li><strong>Instant Message Clarity:</strong> Ensure the main offer or headline is readable within 2 seconds on mobile screens.</li>
+            <li><strong>Brand Consistency:</strong> Maintain a unified visual style across multiple campaign posts.</li>
+          </ul>
+        </div>
+
+        <div class="clean-card accent-border">
+          <h3>💡 Visual Approach</h3>
+          <ul>
+            <li><strong>Hero Subject Framing:</strong> Placed the central product/subject upfront with clean depth and subtle drop shadows.</li>
+            <li><strong>Balanced Negative Space:</strong> Kept 30% breathing room around text so the layout never feels cramped.</li>
+            <li><strong>Clear Call-to-Action:</strong> Added a high-contrast badge/button at the bottom to drive user clicks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Color Psychology & Typography -->
+    <section class="content-section">
+      <h2>02. Color Psychology & Typography <span class="hint">(Click color to copy HEX)</span></h2>
+      <p class="section-intro">
+        Selected high-energy accent colors paired with a clean dark/neutral backdrop so headlines and product highlights pop immediately on mobile displays.
+      </p>
+
+      <div class="clean-card">
+        <div class="decisions-row" style="border-top: none; margin-top: 0; padding-top: 0;">
+          <div>
+            <span class="meta-label">Primary Headline Font</span>
+            <strong style="font-size: 1.1rem;">Bold Display Sans-Serif</strong>
+            <p class="token-desc">Heavy weight, tight letter-spacing for punchy 3–5 word hooks.</p>
+          </div>
+          <div>
+            <span class="meta-label">Supporting Copy Font</span>
+            <strong style="font-size: 1.1rem;">Clean Geometric Sans</strong>
+            <p class="token-desc">Medium weight for sub-headlines, offer details, and CTA tags.</p>
+          </div>
+          <div>
+            <span class="meta-label">Visual Composition</span>
+            <strong style="font-size: 1.1rem;">Rule of Thirds & Depth</strong>
+            <p class="token-desc">Layered lighting, subtle gradients, and crisp edge highlights.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="color-row">
+        <div class="color-chip" data-color="#F97316">
+          <span class="dot" style="background: #f97316;"></span>
+          <div>
+            <strong>#F97316</strong>
+            <small>Vibrant Orange (Energy & Action)</small>
+          </div>
+        </div>
+
+        <div class="color-chip" data-color="#FACC15">
+          <span class="dot" style="background: #facc15;"></span>
+          <div>
+            <strong>#FACC15</strong>
+            <small>Highlight Gold (Offer Badges)</small>
+          </div>
+        </div>
+
+        <div class="color-chip" data-color="#0F172A">
+          <span class="dot" style="background: #0f172a;"></span>
+          <div>
+            <strong>#0F172A</strong>
+            <small>Deep Contrast Canvas</small>
+          </div>
+        </div>
+
+        <div class="color-chip" data-color="#FFFFFF">
+          <span class="dot" style="background: #ffffff; border: 1px solid #cbd5e1;"></span>
+          <div>
+            <strong>#FFFFFF</strong>
+            <small>Crisp Headline Text</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Final Outcome & Learnings -->
+    <section class="content-section">
+      <h2>03. Final Outcome & Design Learnings</h2>
+      <div class="grid-3">
+        <div class="clean-card">
+          <h3>✨ Final Deliverable</h3>
+          <p class="stat-desc">
+            Delivered high-resolution, print- and web-ready social media creatives optimized for mobile feed clarity and engagement.
+          </p>
+        </div>
+
+        <div class="clean-card">
+          <h3>🧠 Key Design Learning</h3>
+          <p class="stat-desc">
+            On mobile screens, limiting text to a single strong focal headline increases readability far more than packing multiple details.
+          </p>
+        </div>
+
+        <div class="clean-card">
+          <h3>📐 Platform Optimization</h3>
+          <p class="stat-desc">
+            Kept critical text and logos inside safe central margins so nothing gets cropped in square or portrait feed previews.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Zoom Modal -->
+  <div class="screen-modal" id="screen-modal">
+    <span class="close-modal" id="close-modal">&times;</span>
+    <img class="modal-img" id="modal-img" alt="Enlarged Artwork">
+  </div>
+
+  <script>
+    // 1. Dark / Light Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+
+if (localStorage.getItem('theme') === 'light') {
+  document.body.classList.add('light-theme');
+  if (themeToggle) themeToggle.textContent = '☀️';
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    const isLight = document.body.classList.contains('light-theme');
+    themeToggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+}
+
+// 2. Copy HEX Color on Click
+document.querySelectorAll('.color-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const hex = chip.getAttribute('data-color');
+    const label = chip.querySelector('strong');
+    navigator.clipboard.writeText(hex);
+    label.textContent = 'Copied!';
+    setTimeout(() => {
+      label.textContent = hex;
+    }, 1100);
+  });
+});
+
+// 3. Zoom Artwork Modal
+const modal = document.getElementById('screen-modal');
+const modalImg = document.getElementById('modal-img');
+const closeBtn = document.getElementById('close-modal');
+
+document.querySelectorAll('.zoomable-screen').forEach(img => {
+  img.addEventListener('click', () => {
+    modalImg.src = img.src;
+    modal.classList.add('open');
+  });
+});
+
+if (closeBtn) {
+  closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+}
+
+if (modal) {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+    modal.classList.remove('open');
+  }
+});
+
+  </script>
+</body>
+</html>
