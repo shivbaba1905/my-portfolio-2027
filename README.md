@@ -3,7 +3,7 @@
 A responsive personal portfolio website built with clean HTML, CSS, and JavaScript, showcasing my frontend development projects and in-depth UI/UX & engineering case studies for the **Food App**, **Netflix App**, and **Fitness Tracker App**.
 
 ## Live Demo
-🔗 **[https://shivbaba1905.github.io/my-portfolio-2027-with-case-studies/](https://github.com/shivbaba1905/my-portfolio-2027-with-case-studies/edit/main/README.md]/)**
+🔗 **[View Live Portfolio](https://shivbaba1905.github.io/my-portfolio-2027-with-case-studies/)**
 
 ## Featured Case Studies
 1. **Food App Case Study:** End-to-end user experience, menu browsing flow, and responsive interface design for seamless online food ordering.
@@ -17,7 +17,7 @@ A responsive personal portfolio website built with clean HTML, CSS, and JavaScri
 
 ## Project Structure
 ```text
-my-portfolio/
+my-portfolio-2027-with-case-studies/
 ├── index.html               # Main portfolio landing page
 ├── food-case-study.html     # Case Study 1: Food App
 ├── netflix-case-study.html  # Case Study 2: Netflix App
@@ -33,4 +33,4 @@ my-portfolio/
 
 ## Connect With Me
 - **GitHub:** [@shivbaba1905](https://github.com/shivbaba1905)
-- **Live Portfolio:** `https://github.io[your-repo-name]/`
+- **Live Portfolio:** [https://shivbaba1905.github.io/my-portfolio-2027-with-case-studies/](https://shivbaba1905.github.io/my-portfolio-2027-with-case-studies/)
