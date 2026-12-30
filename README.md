@@ -9,7 +9,7 @@ A comprehensive, responsive personal portfolio website built with clean HTML5, C
 🚀 Featured Projects & Case Studies
 
 
-1. Frontend & UI/UX Case Studies
+1. UI/UX Case Studies
 
 • Food App: End-to-end user experience, menu browsing flow, and responsive interface design for seamless online food ordering.
 • Netflix App: Streaming platform UI architecture, content categorization, and responsive media layout breakdown.
