@@ -29,8 +29,8 @@ A comprehensive, responsive personal portfolio website built with clean HTML5, C
 
 4. Low-Code Web Projects
 
-• [Low-Code Website 1 Name]: Responsive business/landing website built and deployed using no-code/low-code tools ([Live Link]).
-• [Low-Code Website 2 Name]: Custom web experience designed for fast deployment and visual responsiveness ([Live Link]).
+• Webflow Custom Website: Responsive web design and interactive layout built in Webflow — Live Preview
+• Wix Portfolio / Business Site: Custom-designed responsive site built and deployed using Wix — Live Site
 
 5. Graphic & Print Design Case Studies
 
