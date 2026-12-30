@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFlix — Live Movie & Show Explorer API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+  
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background-color: #141414;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(20, 20, 20, 0.95);
+  border-bottom: 1px solid #2a2a2a;
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #e50914;
+  letter-spacing: 0.5px;
+}
+
+.search-wrap {
+  display: flex;
+  flex: 1;
+  max-width: 460px;
+  gap: 8px;
+}
+
+.search-wrap input {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #333333;
+  background: #222222;
+  color: #ffffff;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.search-wrap input:focus {
+  border-color: #e50914;
+}
+
+.search-wrap button {
+  background: #e50914;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Quick Tags */
+.quick-tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 24px 6% 8px;
+}
+
+.tag-btn {
+  background: #222222;
+  color: #cccccc;
+  border: 1px solid #333333;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tag-btn.active,
+.tag-btn:hover {
+  background: #e50914;
+  color: #ffffff;
+  border-color: #e50914;
+}
+
+.status-msg {
+  text-align: center;
+  padding: 30px;
+  color: #999999;
+}
+
+/* Movies Grid */
+.movies-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 6% 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  background: #1f1f1f;
+  border: 1px solid #2e2e2e;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  border-color: #e50914;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  background: #2a2a2a;
+}
+
+.movie-info {
+  padding: 14px;
+}
+
+.movie-info h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: #aaaaaa;
+}
+
+.rating {
+  color: #facc15;
+  font-weight: 700;
+}
+
+/* Details Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  background: #1f1f1f;
+  border: 1px solid #333333;
+  border-radius: 16px;
+  max-width: 680px;
+  width: 100%;
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.modal-card img {
+  width: 200px;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.modal-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.modal-genre {
+  color: #e50914;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.modal-info h2 {
+  font-size: 1.6rem;
+  margin: 6px 0 10px;
+}
+
+.modal-meta {
+  color: #facc15;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.modal-summary {
+  color: #cccccc;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.back-portfolio-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s ease;
+}
+
+.back-portfolio-btn:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.4);
+}
+
+/* Mobile Screens Ke Liye */
+@media (max-width: 480px) {
+  .back-portfolio-btn {
+    bottom: 16px;
+    left: 16px;
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+}
+
+
+</style>
+<body>
+ <a href="./index.html" class="back-portfolio-btn">← Back to Portfolio</a>
+  <!-- Navbar -->
+  <header>
+    <div class="logo">StreamFlix</div>
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="Search shows & movies (e.g. Avengers, Batman, Friends)..." autocomplete="off">
+      <button id="search-btn">Search</button>
+    </div>
+  </header>
+
+  <!-- Quick Genre / Popular Tags -->
+  <div class="quick-tags">
+    <button class="tag-btn active" data-query="avengers">Avengers</button>
+    <button class="tag-btn" data-query="batman">Batman</button>
+    <button class="tag-btn" data-query="spider">Spider-Man</button>
+    <button class="tag-btn" data-query="money">Money Heist</button>
+    <button class="tag-btn" data-query="stranger">Stranger Things</button>
+  </div>
+
+  <p class="status-msg" id="status-msg">Fetching live shows & posters...</p>
+
+  <!-- Movies & Shows Grid -->
+  <main class="movies-grid" id="movies-grid"></main>
+
+  <!-- Show Details Modal Popup -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-card">
+      <button class="close-btn" id="close-modal">&times;</button>
+      <img src="" alt="Poster" id="modal-poster">
+      <div class="modal-info">
+        <span class="modal-genre" id="modal-genre">Action • Sci-Fi</span>
+        <h2 id="modal-title">Title</h2>
+        <p class="modal-meta" id="modal-meta">⭐ 8.5 • English • Premiered 2020</p>
+        <p class="modal-summary" id="modal-summary">Story summary...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('movies-grid');
+const statusMsg = document.getElementById('status-msg');
+const searchInput = document.getElementById('search-input');
+const searchBtn = document.getElementById('search-btn');
+
+let currentShows = [];
+
+// 1. Fetch Live Shows from TVMaze Public API
+async function searchShows(query) {
+  if (!query.trim()) return;
+
+  statusMsg.textContent = 'Fetching live shows from API...';
+  statusMsg.style.display = 'block';
+  grid.innerHTML = '';
+
+  try {
+    const apiUrl = new URL('https://tvmaze.com');
+    apiUrl.hostname = 'api.' + apiUrl.hostname;
+    apiUrl.pathname = '/search/shows';
+    apiUrl.searchParams.set('q', query.trim());
+
+    const res = await fetch(apiUrl.toString());
+    if (!res.ok) throw new Error('API Error');
+
+    const data = await res.json();
+    currentShows = data.map(item => item.show).filter(show => show.image !== null);
+
+    if (currentShows.length === 0) {
+      statusMsg.textContent = 'No shows found. Try another keyword!';
+      return;
+    }
+
+    statusMsg.style.display = 'none';
+    renderShows(currentShows);
+  } catch (err) {
+    statusMsg.textContent = 'Failed to fetch data. Please check your internet.';
+  }
+}
+
+// 2. Render Poster Cards
+function renderShows(shows) {
+  grid.innerHTML = shows.map((show, index) => {
+    const poster = show.image.medium;
+    const rating = show.rating && show.rating.average ? show.rating.average : 'N/A';
+    const year = show.premiered ? show.premiered.slice(0, 4) : '—';
+
+    return `
+      <div class="movie-card" onclick="openDetails(${index})">
+        <img src="${poster}" alt="${show.name}">
+        <div class="movie-info">
+          <h3>${show.name}</h3>
+          <div class="movie-meta">
+            <span>${year}</span>
+            <span class="rating">⭐ ${rating}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// 3. Open Show Details Modal
+function openDetails(index) {
+  const show = currentShows[index];
+  if (!show) return;
+
+  const poster = show.image.original || show.image.medium;
+  const rating = show.rating && show.rating.average ? show.rating.average : 'N/A';
+  const genres = show.genres && show.genres.length ? show.genres.join(' • ') : 'Entertainment';
+  const cleanSummary = show.summary ? show.summary.replace(/<[^>]*>/g, '') : 'No description available.';
+
+  document.getElementById('modal-poster').src = poster;
+  document.getElementById('modal-genre').textContent = genres;
+  document.getElementById('modal-title').textContent = show.name;
+  document.getElementById('modal-meta').textContent = `⭐ ${rating} • ${show.language || 'English'} • ${show.status || ''}`;
+  document.getElementById('modal-summary').textContent = cleanSummary;
+
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+// 4. Event Listeners
+searchBtn.addEventListener('click', () => searchShows(searchInput.value));
+searchInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') searchShows(searchInput.value);
+});
+
+document.querySelectorAll('.tag-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const q = btn.getAttribute('data-query');
+    searchInput.value = q;
+    searchShows(q);
+  });
+});
+
+// Close Modal
+const modal = document.getElementById('detail-modal');
+document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.classList.remove('open');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('open')) {
+    modal.classList.remove('open');
+  }
+});
+
+// Default Search on Load
+searchShows('avengers');
+
+
+  </script>
+</body>
+</html>
