@@ -54,4 +54,4 @@ A comprehensive, responsive personal portfolio website built with clean HTML5, C
 📬 Connect With Me
 
 • GitHub: @shivbaba1905
-• Live Portfolio: https://shivbaba1905.github.io/my-portfolio-2027-with-case-studies/
+• Live Portfolio: https://shivbaba1905.github.io/my-portfolio-2027/
