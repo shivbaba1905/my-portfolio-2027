@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Quiz App | Shivshakti Portfolio</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 100;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.quiz-card {
+  background: #1e293b;
+  width: 100%;
+  max-width: 520px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #334155;
+}
+
+.badge {
+  background: #334155;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.timer {
+  background: #ef4444;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  padding: 14px 16px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: #1e293b;
+}
+
+.option-btn.correct {
+  background: #065f46;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.option-btn.wrong {
+  background: #7f1d1d;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.next-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: none;
+}
+
+.next-btn.show-btn {
+  display: block;
+}
+
+.next-btn:hover {
+  background: #2563eb;
+}
+
+.result-box {
+  text-align: center;
+  display: none;
+}
+
+.score-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 auto 18px;
+}
+
+.result-msg {
+  color: #94a3b8;
+  margin: 10px 0 22px;
+}
+
+</style>
+<body>
+
+  <!-- Back to Main Portfolio Link -->
+  <a href="./index.html" class="back-btn">← Back to Portfolio</a>
+
+  <div class="quiz-card">
+    <div id="quizScreen">
+      <div class="top-bar">
+        <span class="badge" id="qCounter">Question 1 / 5</span>
+        <span class="timer" id="timer">15s</span>
+      </div>
+      <h2 id="questionText">Loading question...</h2>
+      <div class="options" id="optionsBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+
+    <div class="result-box" id="resultScreen">
+      <div class="score-circle" id="finalScore">0/5</div>
+      <h2>Quiz Completed!</h2>
+      <p class="result-msg" id="resultMsg"></p>
+      <button class="next-btn show-btn" onclick="restartQuiz()">Play Again ↻</button>
+    </div>
+  </div>
+
+  <script>
+  const questions = [
+  {
+    q: "Which HTML tag is used to link an external CSS file?",
+    options: ["&lt;script&gt;", "&lt;link&gt;", "&lt;style&gt;", "&lt;css&gt;"],
+    ans: 1
+  },
+  {
+    q: "What does CSS 'z-index' property control?",
+    options: ["Text size", "Stacking order of elements", "Page zoom level", "Border thickness"],
+    ans: 1
+  },
+  {
+    q: "Which JavaScript method saves data permanently in the browser?",
+    options: ["sessionStorage.save()", "localStorage.setItem()", "browser.store()", "cookie.add()"],
+    ans: 1
+  },
+  {
+    q: "In CSS Flexbox, which property aligns items horizontally?",
+    options: ["align-items", "flex-direction", "justify-content", "text-align"],
+    ans: 2
+  },
+  {
+    q: "Which symbol is used for a relative path in the same folder?",
+    options: ["../", "./", "//", "@/"],
+    ans: 1
+  }
+];
+
+let index = 0;
+let score = 0;
+let timeLeft = 15;
+let timerInterval;
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 15;
+  document.getElementById("timer").innerText = timeLeft + "s";
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft + "s";
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      autoReveal();
+    }
+  }, 1000);
+}
+
+function loadQuestion() {
+  const current = questions[index];
+  document.getElementById("qCounter").innerText = `Question ${index + 1} / ${questions.length}`;
+  document.getElementById("questionText").innerText = current.q;
+  document.getElementById("nextBtn").style.display = "none";
+
+  const box = document.getElementById("optionsBox");
+  box.innerHTML = current.options
+    .map((opt, i) => `<button class="option-btn" onclick="selectOption(${i}, this)">${opt}</button>`)
+    .join("");
+  startTimer();
+}
+
+function selectOption(selected, btn) {
+  clearInterval(timerInterval);
+  const correct = questions[index].ans;
+  const allBtns = document.querySelectorAll(".option-btn");
+  allBtns.forEach((b) => (b.disabled = true));
+
+  if (selected === correct) {
+    btn.classList.add("correct");
+    score++;
+  } else {
+    btn.classList.add("wrong");
+    allBtns[correct].classList.add("correct");
+  }
+  document.getElementById("nextBtn").style.display = "block";
+}
+
+function autoReveal() {
+  const correct = questions[index].ans;
+  const allBtns = document.querySelectorAll(".option-btn");
+  allBtns.forEach((b) => (b.disabled = true));
+  allBtns[correct].classList.add("correct");
+  document.getElementById("nextBtn").style.display = "block";
+}
+
+function nextQuestion() {
+  index++;
+  if (index < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
+    document.getElementById("finalScore").innerText = `${score}/${questions.length}`;
+    document.getElementById("resultMsg").innerText =
+      score >= 4 ? "Great job! Strong frontend basics." : "Good try! Keep practicing.";
+  }
+}
+
+function restartQuiz() {
+  index = 0;
+  score = 0;
+  document.getElementById("resultScreen").style.display = "none";
+  document.getElementById("quizScreen").style.display = "block";
+  loadQuestion();
+}
+
+loadQuestion();
+
+  </script>
+</body>
+</html>

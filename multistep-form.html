@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Step Verification Form | Shivshakti Portfolio</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Floating Back Button */
+.back-portfolio {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: 0.3s;
+  z-index: 100;
+}
+
+.back-portfolio:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.container {
+  background: #1e293b;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+/* Progress Bar */
+.progress-container {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.progress-container::before {
+  content: "";
+  background: #334155;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 4px;
+  width: 100%;
+  z-index: 1;
+}
+
+.progress-line {
+  background: #3b82f6;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 4px;
+  width: 0%;
+  z-index: 1;
+  transition: 0.4s ease;
+}
+
+.step-circle {
+  background: #1e293b;
+  color: #94a3b8;
+  border: 3px solid #334155;
+  border-radius: 50%;
+  height: 36px;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 2;
+  transition: 0.4s ease;
+}
+
+.step-circle.active {
+  border-color: #3b82f6;
+  color: #fff;
+  background: #3b82f6;
+}
+
+/* Form Steps */
+.form-step {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.form-step.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #3b82f6;
+}
+
+.error-msg {
+  color: #f87171;
+  font-size: 12px;
+  margin-top: 5px;
+  display: none;
+}
+
+.center-error {
+  text-align: center;
+}
+
+/* OTP Boxes */
+.otp-info {
+  text-align: center;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.otp-info small {
+  color: #60a5fa;
+}
+
+.otp-inputs {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.otp-inputs input {
+  width: 54px;
+  height: 54px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Review Box */
+.review-card {
+  background: #0f172a;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.review-card span {
+  color: #94a3b8;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-prev {
+  background: #334155;
+  color: #fff;
+}
+
+.btn-prev:hover {
+  background: #475569;
+}
+
+.btn-next, .btn-submit {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.btn-next:hover, .btn-submit:hover {
+  background: #2563eb;
+}
+
+/* Success Screen */
+.success-screen {
+  text-align: center;
+  display: none;
+  padding: 20px 0;
+}
+
+.check-icon {
+  width: 64px;
+  height: 64px;
+  background: #10b981;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 24px 18px; }
+  .back-portfolio { top: 12px; left: 12px; padding: 8px 14px; font-size: 13px; }
+}
+
+</style>
+<body>
+
+  <!-- Back to Main Portfolio Link -->
+  <a href="./index.html" class="back-portfolio">
+    ← Back to Portfolio
+  </a>
+
+  <div class="container">
+    <div id="formWrapper">
+      <h2>Account Verification</h2>
+      <p class="subtitle">Complete all 4 steps to verify your profile</p>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-line" id="progressLine"></div>
+        <div class="step-circle active">1</div>
+        <div class="step-circle">2</div>
+        <div class="step-circle">3</div>
+        <div class="step-circle">4</div>
+      </div>
+
+      <form id="multiStepForm" novalidate>
+        <!-- Step 1: Personal Details -->
+        <div class="form-step active">
+          <div class="input-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="e.g. Shivshakti" required />
+            <div class="error-msg">Please enter your full name</div>
+          </div>
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="name@example.com" required />
+            <div class="error-msg">Please enter a valid email address</div>
+          </div>
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" required />
+            <div class="error-msg">Please enter a valid 10-digit phone number</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-next" onclick="nextStep()">Next Step →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: ID Document -->
+        <div class="form-step">
+          <div class="input-group">
+            <label for="idType">Select ID Document</label>
+            <select id="idType" required>
+              <option value="">-- Choose Document --</option>
+              <option value="Aadhaar Card">Aadhaar Card</option>
+              <option value="PAN Card">PAN Card</option>
+              <option value="Passport">Passport</option>
+            </select>
+            <div class="error-msg">Please select an ID document</div>
+          </div>
+          <div class="input-group">
+            <label for="idNumber">Document Number</label>
+            <input type="text" id="idNumber" placeholder="Enter ID number" required />
+            <div class="error-msg">Document number is required</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-prev" onclick="prevStep()">← Back</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Send OTP →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: OTP Verification -->
+        <div class="form-step">
+          <p class="otp-info">
+            Enter the 4-digit verification code sent to your mobile<br />
+            <small>(Demo OTP: Enter any 4 digits, e.g. 1234)</small>
+          </p>
+          <div class="otp-inputs">
+            <input type="text" maxlength="1" class="otp-box" />
+            <input type="text" maxlength="1" class="otp-box" />
+            <input type="text" maxlength="1" class="otp-box" />
+            <input type="text" maxlength="1" class="otp-box" />
+          </div>
+          <div class="error-msg center-error" id="otpError">Please enter all 4 digits</div>
+          <div class="btn-group">
+            <button type="button" class="btn-prev" onclick="prevStep()">← Back</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Verify & Review →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Review & Submit -->
+        <div class="form-step">
+          <div class="review-card" id="reviewSummary"></div>
+          <div class="btn-group">
+            <button type="button" class="btn-prev" onclick="prevStep()">← Edit</button>
+            <button type="submit" class="btn-submit">Confirm & Submit ✓</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+      <div class="check-icon">✓</div>
+      <h2>Verification Complete!</h2>
+      <p class="subtitle">Your identity has been verified successfully.</p>
+      <button type="button" class="btn-next" onclick="location.reload()">Verify Another Account</button>
+    </div>
+  </div>
+
+  <script>
+    // Script content would go here
+    let currentStep = 0;
+const steps = document.querySelectorAll(".form-step");
+const circles = document.querySelectorAll(".step-circle");
+const progressLine = document.getElementById("progressLine");
+const otpBoxes = document.querySelectorAll(".otp-box");
+
+// OTP Auto-Focus & Backspace Logic
+otpBoxes.forEach((box, index) => {
+  box.addEventListener("input", (e) => {
+    if (e.target.value.length === 1 && index < otpBoxes.length - 1) {
+      otpBoxes[index + 1].focus();
+    }
+  });
+
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" && !e.target.value && index > 0) {
+      otpBoxes[index - 1].focus();
+    }
+  });
+});
+
+// Update Progress Bar & Active Step
+function updateUI() {
+  steps.forEach((step, idx) => {
+    step.classList.toggle("active", idx === currentStep);
+  });
+
+  circles.forEach((circle, idx) => {
+    circle.classList.toggle("active", idx <= currentStep);
+  });
+
+  progressLine.style.width = (currentStep / (circles.length - 1)) * 100 + "%";
+
+  // Populate Step 4 Review Summary
+  if (currentStep === 3) {
+    document.getElementById("reviewSummary").innerHTML = `
+      <div><span>Name:</span> <strong>${document.getElementById("fullName").value}</strong></div>
+      <div><span>Email:</span> <strong>${document.getElementById("email").value}</strong></div>
+      <div><span>Phone:</span> <strong>${document.getElementById("phone").value}</strong></div>
+      <div><span>Document:</span> <strong>${document.getElementById("idType").value}</strong></div>
+      <div><span>ID Number:</span> <strong>${document.getElementById("idNumber").value}</strong></div>
+    `;
+  }
+}
+
+// Step-by-Step Validation
+function validateStep() {
+  let valid = true;
+  const activeStep = steps[currentStep];
+  const inputs = activeStep.querySelectorAll("input:not(.otp-box), select");
+
+  inputs.forEach((input) => {
+    const error = input.nextElementSibling;
+    if (!input.value.trim()) {
+      error.style.display = "block";
+      valid = false;
+    } else if (input.type === "email" && !input.value.includes("@")) {
+      error.style.display = "block";
+      valid = false;
+    } else if (input.id === "phone" && !/^\d{10}$/.test(input.value)) {
+      error.style.display = "block";
+      valid = false;
+    } else {
+      if (error) error.style.display = "none";
+    }
+  });
+
+  // Validate 4-Digit OTP on Step 3
+  if (currentStep === 2) {
+    const otpVal = Array.from(otpBoxes).map((b) => b.value).join("");
+    const otpError = document.getElementById("otpError");
+    if (otpVal.length < 4) {
+      otpError.style.display = "block";
+      valid = false;
+    } else {
+      otpError.style.display = "none";
+    }
+  }
+
+  return valid;
+}
+
+function nextStep() {
+  if (validateStep() && currentStep < steps.length - 1) {
+    currentStep++;
+    updateUI();
+  }
+}
+
+function prevStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    updateUI();
+  }
+}
+
+// Form Submit Handler
+document.getElementById("multiStepForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("formWrapper").style.display = "none";
+  document.getElementById("successScreen").style.display = "block";
+});
+
+  </script>
+</body>
+</html>
