@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCare Clinic — Bootstrap 5 Healthcare Website</title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero-section {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+      color: #ffffff;
+    }
+    .back-portfolio {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1050;
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Floating Back to Portfolio Button -->
+  <a href="./index.html" class="btn btn-dark px-4 py-2 fw-semibold back-portfolio">
+    ← Back to Portfolio
+  </a>
+
+  <!-- Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container py-1">
+      <a class="navbar-brand fw-bold text-primary fs-4" href="#">MedCare<span class="text-dark">+</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clinicNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="clinicNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-medium">
+          <li class="nav-item"><a class="nav-link" href="#departments">Departments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">Specialists</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQs</a></li>
+        </ul>
+        <button class="btn btn-primary ms-lg-3 px-4 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+          Book Appointment
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bootstrap Hero Section -->
+  <section class="hero-section py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge bg-white text-primary px-3 py-2 rounded-pill mb-3 fw-bold">
+            Built with Bootstrap 5
+          </span>
+          <h1 class="display-5 fw-bold mb-3">Trusted Healthcare &amp; Modern Diagnostics for Your Family</h1>
+          <p class="lead opacity-75 mb-4">
+            Experienced doctors, 24/7 emergency support, and painless digital lab reports—all under one roof with instant online booking.
+          </p>
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            <button class="btn btn-light text-primary btn-lg px-4 fw-bold" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+              Book Free Consultation
+            </button>
+            <a href="#departments" class="btn btn-outline-light btn-lg px-4">
+              Explore Departments
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-lg rounded-4 p-4 text-dark">
+            <h5 class="fw-bold text-primary mb-3">Quick Clinic Highlights</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span>Emergency Care</span>
+                <span class="badge bg-success rounded-pill">24/7 Open</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span>Specialist Doctors</span>
+                <span class="badge bg-primary rounded-pill">25+ Experts</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span>Digital Lab Reports</span>
+                <span class="badge bg-info text-dark rounded-pill">Within 4 Hrs</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Departments Grid -->
+  <section id="departments" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="text-primary fw-bold text-uppercase small">Our Specialties</span>
+        <h2 class="fw-bold mt-1">Medical Departments</h2>
+        <p class="text-muted">Comprehensive care powered by modern medical technology</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="fs-2 text-primary mb-3">❤️</div>
+            <h5 class="fw-bold">Cardiology</h5>
+            <p class="text-muted small mb-0">
+              Complete heart checkups, ECG, echocardiography, and preventive cardiac care by senior cardiologists.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="fs-2 text-primary mb-3">🦷</div>
+            <h5 class="fw-bold">Dental &amp; Oral Care</h5>
+            <p class="text-muted small mb-0">
+              Painless root canals, teeth whitening, digital X-rays, and complete family dental treatments.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="fs-2 text-primary mb-3">🔬</div>
+            <h5 class="fw-bold">Pathology &amp; Lab</h5>
+            <p class="text-muted small mb-0">
+              Full-body blood tests, home sample collection, and accurate digital reports delivered on WhatsApp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialists Section -->
+  <section id="doctors" class="py-5 bg-white border-top border-bottom">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="text-primary fw-bold text-uppercase small">Meet Our Team</span>
+        <h2 class="fw-bold mt-1">Lead Specialists</h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-sm-6 col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 text-center p-4 bg-light">
+            <div class="mx-auto bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4 mb-3" style="width: 68px; height: 68px;">
+              DR
+            </div>
+            <h5 class="fw-bold mb-1">Dr. Aarav Mehta</h5>
+            <p class="text-primary small fw-semibold mb-2">Senior Cardiologist (MD)</p>
+            <p class="text-muted small mb-3">12+ years of clinical experience in preventive cardiology.</p>
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+              Consult Now
+            </button>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 text-center p-4 bg-light">
+            <div class="mx-auto bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4 mb-3" style="width: 68px; height: 68px;">
+              DR
+            </div>
+            <h5 class="fw-bold mb-1">Dr. Priya Nair</h5>
+            <p class="text-primary small fw-semibold mb-2">Chief Dental Surgeon (MDS)</p>
+            <p class="text-muted small mb-3">Specialist in cosmetic dentistry and painless procedures.</p>
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+              Consult Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FAQ Accordion Section -->
+  <section id="faq" class="py-5">
+    <div class="container py-4" style="max-width: 800px;">
+      <div class="text-center mb-5">
+        <span class="text-primary fw-bold text-uppercase small">Patient Help</span>
+        <h2 class="fw-bold mt-1">Frequently Asked Questions</h2>
+      </div>
+      <div class="accordion shadow-sm" id="clinicFaq">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+              How can I book an online consultation?
+            </button>
+          </h2>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#clinicFaq">
+            <div class="accordion-body text-muted">
+              Click on any <strong>"Book Appointment"</strong> button on this page, fill in your name, department, and preferred date, and our team will confirm your slot immediately.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+              Do you offer home blood sample collection?
+            </button>
+          </h2>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#clinicFaq">
+            <div class="accordion-body text-muted">
+              Yes! Our certified lab technicians provide free home sample collection between 7:00 AM and 12:00 PM daily, with digital reports delivered within 4 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Modal Popup -->
+  <div class="modal fade" id="appointmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header bg-primary text-white rounded-top-4">
+          <h5 class="modal-title fw-bold">Book Clinic Appointment</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="bookingForm" onsubmit="confirmBooking(event)">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Patient Full Name</label>
+              <input type="text" class="form-control" placeholder="Enter your name" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Select Department</label>
+              <select class="form-select" required>
+                <option value="">Choose specialty...</option>
+                <option>Cardiology</option>
+                <option>Dental &amp; Oral Care</option>
+                <option>Pathology &amp; Lab</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Preferred Date</label>
+              <input type="date" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+              Confirm Appointment ✓
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-4">
+    <div class="container">
+      <p class="mb-0 small text-secondary">© 2027 MedCare Clinic &amp; Diagnostics • Built with Bootstrap 5 by Shivshakti</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (Modal, Navbar & Accordion ke liye zaroori) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function confirmBooking(e) {
+      e.preventDefault();
+      alert("Appointment Confirmed! Our clinic team will contact you shortly.");
+      document.getElementById("bookingForm").reset();
+      const modalEl = document.getElementById("appointmentModal");
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      modal.hide();
+    }
+  </script>
+</body>
+</html>
