@@ -4,7 +4,7 @@ A comprehensive, responsive personal portfolio website built with clean HTML5, C
 
 🔗 Live Portfolio & Source Code
 
-• 🌐 Live Portfolio Website: https://shivbaba1905.github.io/my-portfolio-2027/
+
 • 💻 GitHub Source Code: https://github.com/shivbaba1905/my-portfolio-2027
 
 🚀 Featured Projects & Case Studies
