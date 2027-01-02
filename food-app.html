@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DesiBite — Complete UX Case Study</title>
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<style>
+  :root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #f97316;
+  --img-bg: #162033;
+}
+
+body.light-theme {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --muted: #52525b;
+  --accent: #ea580c;
+  --img-bg: #f4f4f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Top Navbar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-bar {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Main Container */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 60px 0 40px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.hero-section h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 740px;
+  margin-bottom: 32px;
+}
+
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.hero-showcase {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.hero-showcase img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+  cursor: zoom-in;
+}
+
+/* Common Section Styles */
+.content-section {
+  padding-top: 64px;
+}
+
+.content-section h2 {
+  font-size: 1.65rem;
+  margin-bottom: 16px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 740px;
+  margin-bottom: 28px;
+}
+
+.clean-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.clean-card.accent-border {
+  border-left: 4px solid var(--accent);
+}
+
+.clean-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+
+.clean-card ul {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.clean-card li {
+  margin-bottom: 10px;
+}
+
+/* 01. Problem & Solution (2 Columns) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+/* 02. User Research (3 Columns) */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.stat-num {
+  display: block;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.stat-desc {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* 03. Target Users & Persona */
+.persona-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.persona-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 230px;
+}
+
+.avatar-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.persona-role {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.persona-right {
+  flex: 1;
+  min-width: 260px;
+}
+
+.quote {
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.persona-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* 04. User Flow & Information Architecture */
+.flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.flow-node {
+  flex: 1;
+  min-width: 160px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.node-step {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.flow-node strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.flow-node small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.flow-arrow {
+  font-size: 1.4rem;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .flow-arrow {
+    display: none;
+  }
+}
+/* 05. Color System Chips */
+.hint {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.color-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.color-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.color-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.color-chip strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.color-chip small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+/* 05. Low-Fidelity Wireframe Blueprints */
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.wf-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+
+.wf-card strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.wf-card small {
+  color: var(--muted);
+  font-size: 0.84rem;
+  display: block;
+}
+
+.wf-mockup {
+  width: 140px;
+  height: 210px;
+  margin: 0 auto;
+  background: var(--bg);
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wf-banner {
+  height: 48px;
+  background: var(--border);
+  border-radius: 6px;
+}
+
+.wf-banner.small {
+  height: 40px;
+}
+
+.wf-line {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.wf-line.short {
+  width: 60%;
+  margin: 0 auto;
+}
+
+.wf-input {
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.wf-btn {
+  height: 22px;
+  background: var(--accent);
+  opacity: 0.6;
+  border-radius: 4px;
+  margin-top: auto;
+}
+
+.wf-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex: 1;
+}
+
+.wf-2x2 div {
+  background: var(--border);
+  border-radius: 6px;
+}
+
+.wf-nav {
+  height: 16px;
+  background: var(--border);
+  border-radius: 4px;
+}
+
+
+/* 06. Final UI Screens Grid */
+.screens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.screen-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.screen-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.screen-item img {
+  width: 100%;
+  height: 290px;
+  object-fit: contain;
+  background-color: var(--img-bg);
+  padding: 8px;
+  display: block;
+  cursor: zoom-in;
+}
+
+.screen-item figcaption {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+}
+
+.screen-item strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.screen-item span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: block;
+}
+
+/* 07. Before & After Badges */
+.ba-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.ba-badge.before {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.ba-badge.after {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+/* 08. Footer Figma CTA */
+.footer-cta {
+  margin-top: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-cta p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.primary-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Lightbox Zoom Modal */
+.screen-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screen-modal.open {
+  display: flex;
+}
+
+.modal-img {
+  max-width: 92%;
+  max-height: 90vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #ffffff;
+  font-size: 2.2rem;
+  cursor: pointer;
+}
+
+
+</style>
+<body>
+
+  <!-- Minimal Top Bar -->
+  <header>
+    <nav class="top-bar">
+      <a href="./index.html" class="back-btn">← Back to Portfolio</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <p class="eyebrow">END-TO-END UI / UX CASE STUDY</p>
+      <h1>DesiBite — Indian Food & Recipe App</h1>
+      <p class="lead">
+        Designing a clutter-free, category-driven Indian food discovery and ordering experience—helping users explore regional dishes, check step-by-step ingredients & prep time upfront, and checkout in 3 taps.
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <span class="meta-label">Role</span>
+          <strong>UI / UX Designer</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tools</span>
+          <strong>Figma, FigJam</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Deliverables</span>
+          <strong>Research, Wireframes, 17 UI Screens</strong>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Timeline</span>
+          <strong>2 Weeks</strong>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <img src="https://i.postimg.cc/tC8VtsXD/food-frame.png" alt="DesiBite Complete Figma Screens" class="zoomable-screen">
+      </div>
+    </section>
+
+    <!-- 01. Problem & Solution -->
+    <section class="content-section">
+      <h2>01. Problem & Solution</h2>
+      <p class="section-intro">
+        Traditional food platforms often overwhelm users with noisy banners and hide essential dish details until checkout. Here is how each core usability hurdle was solved:
+      </p>
+
+      <div class="grid-2">
+        <div class="clean-card">
+          <h3>❌ The Problem</h3>
+          <ul>
+            <li><strong>Cluttered Discovery:</strong> Hard to browse Indian meals by specific meal type (Snacks, Main Course, Breakfast, Dessert).</li>
+            <li><strong>Hidden Recipe & Prep Info:</strong> Cooking/prep time, spice levels, and ingredient lists are buried deep in menus.</li>
+            <li><strong>Cart & Profile Friction:</strong> Editing cart items and accessing saved dishes takes too many steps.</li>
+          </ul>
+        </div>
+
+        <div class="clean-card accent-border">
+          <h3>✅ The Solution</h3>
+          <ul>
+            <li><strong>4 Dedicated Category Grids:</strong> Visual 2x2 category cards for instant meal browsing.</li>
+            <li><strong>Transparent Dish Cards:</strong> Upfront prep time (e.g., 20 Min), star ratings, and step-by-step ingredients.</li>
+            <li><strong>1-Tap Cart & Bottom Bar:</strong> Instant "Delete" actions in Cart and a clean 4-tab navigation bar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. User Research -->
+    <section class="content-section">
+      <h2>02. User Research</h2>
+      <p class="section-intro">
+        I conducted quick interviews with 8 regular food-app users (students & office goers) and analyzed 3 leading food delivery apps to uncover real user expectations.
+      </p>
+
+      <div class="grid-3">
+        <div class="clean-card">
+          <strong class="stat-num">75%</strong>
+          <p class="stat-desc">Users prefer browsing food by <strong>meal time</strong> (Breakfast, Snacks, Dinner) rather than scrolling endless restaurant lists.</p>
+        </div>
+        <div class="clean-card">
+          <strong class="stat-num">62%</strong>
+          <p class="stat-desc">Users abandon dishes when <strong>ingredients and preparation time</strong> are not clearly visible upfront.</p>
+        </div>
+        <div class="clean-card">
+          <strong class="stat-num">88%</strong>
+          <p class="stat-desc">Users want a <strong>1-tap delete/edit option</strong> in the cart without navigating back to the menu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Target Users & Persona -->
+    <section class="content-section">
+      <h2>03. Target Users & Persona</h2>
+      <div class="persona-box">
+        <div class="persona-left">
+          <div class="avatar-circle">R</div>
+          <div>
+            <h3>Rohan Verma, 24</h3>
+            <span class="persona-role">Junior Developer • New Delhi</span>
+          </div>
+        </div>
+        <div class="persona-right">
+          <p class="quote">"Between work meetings, I want to quickly pick familiar Indian snacks or a wholesome thali, see what goes into it, and order without confusion."</p>
+          <div class="persona-tags">
+            <span><strong>Goals:</strong> Fast meal discovery, transparent ingredients, quick reorder</span>
+            <span><strong>Frustrations:</strong> Pop-up clutter, hidden prep times, slow cart editing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. User Flow & Information Architecture -->
+    <section class="content-section">
+      <h2>04. User Flow & Information Architecture</h2>
+      <p class="section-intro">
+        The app architecture was flattened into a 4-tab bottom navigation structure so every core action stays within 2 taps from the home screen.
+      </p>
+
+      <div class="flow-row">
+        <div class="flow-node">
+          <span class="node-step">Step 1</span>
+          <strong>Auth & Onboarding</strong>
+          <small>Welcome Login / Sign Up</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="node-step">Step 2</span>
+          <strong>Home & Categories</strong>
+          <small>Snacks, Main, Breakfast, Dessert</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="node-step">Step 3</span>
+          <strong>Dish Details</strong>
+          <small>Time, Rating & Ingredients</small>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="node-step">Step 4</span>
+          <strong>Cart & Profile</strong>
+          <small>Manage Items & Account</small>
+        </div>
+      </div>
+    </section>
+           <!-- 05. Wireframes & Design System -->
+    <section class="content-section">
+      <h2>05. Wireframes & Design System <span class="hint">(Click color to copy HEX)</span></h2>
+      <p class="section-intro">
+        Before adding colors and food photography, I sketched low-fidelity wireframes to lock the 2x2 card density, then built a consistent visual system for high readability.
+      </p>
+
+      <!-- Part A: Low-Fidelity Wireframe Blueprints -->
+      <div class="wf-grid">
+        <div class="wf-card">
+          <div class="wf-mockup">
+            <div class="wf-banner"></div>
+            <div class="wf-line short"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-btn"></div>
+          </div>
+          <strong>Wireframe 01: Auth Screen</strong>
+          <small>Top food banner + centered 2-field login form</small>
+        </div>
+
+        <div class="wf-card">
+          <div class="wf-mockup">
+            <div class="wf-line"></div>
+            <div class="wf-2x2">
+              <div></div><div></div>
+              <div></div><div></div>
+            </div>
+            <div class="wf-nav"></div>
+          </div>
+          <strong>Wireframe 02: 2x2 Category Grid</strong>
+          <small>Balanced 4-item visual grid + sticky bottom nav</small>
+        </div>
+
+        <div class="wf-card">
+          <div class="wf-mockup">
+            <div class="wf-banner small"></div>
+            <div class="wf-line"></div>
+            <div class="wf-line short"></div>
+            <div class="wf-line"></div>
+            <div class="wf-btn"></div>
+          </div>
+          <strong>Wireframe 03: Dish & Recipe</strong>
+          <small>Hero dish photo + prep time & step-by-step list</small>
+        </div>
+      </div>
+
+      <!-- Part B: Typography & UI Tokens -->
+      <div class="clean-card" style="margin-top: 24px;">
+        <div class="decisions-row" style="border-top: none; margin-top: 0; padding-top: 0;">
+          <div>
+            <span class="meta-label">Typography</span>
+            <strong style="font-size: 1.1rem;">Sans-Serif (Clean & Bold)</strong>
+            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;">24px Bold Headings • 14px Body • High contrast for quick ingredient scanning.</p>
+          </div>
+          <div>
+            <span class="meta-label">Layout & Grid</span>
+            <strong style="font-size: 1.1rem;">2-Column Card Grid</strong>
+            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;">12px–16px gaps with rounded 12px corners for a friendly, touch-safe mobile feel.</p>
+          </div>
+          <div>
+            <span class="meta-label">Iconography & Nav</span>
+            <strong style="font-size: 1.1rem;">4-Tab Bottom Bar</strong>
+            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;">Home, Search, Cart & Profile icons kept thumb-friendly at the bottom.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: Color Palette -->
+      <div class="color-row" style="margin-top: 24px;">
+        <div class="color-chip" data-color="#F97316">
+          <span class="dot" style="background: #f97316;"></span>
+          <div>
+            <strong>#F97316</strong>
+            <small>Saffron Orange (Primary)</small>
+          </div>
+        </div>
+
+        <div class="color-chip" data-color="#FACC15">
+          <span class="dot" style="background: #facc15;"></span>
+          <div>
+            <strong>#FACC15</strong>
+            <small>Warm Gold (CTA Buttons)</small>
+          </div>
+        </div>
+
+        <div class="color-chip" data-color="#FEF08A">
+          <span class="dot" style="background: #fef08a;"></span>
+          <div>
+            <strong>#FEF08A</strong>
+            <small>Cream Yellow (Card Surface)</small>
+          </div>
+        </div>
+
+        <div class="color-chip" data-color="#EF4444">
+          <span class="dot" style="background: #ef4444;"></span>
+          <div>
+            <strong>#EF4444</strong>
+            <small>Alert Red (Delete / Logout)</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 06. Final UI & Prototype -->
+    <section class="content-section">
+      <h2>06. Final UI & Prototype <span class="hint">(Click any screen to zoom)</span></h2>
+      <div class="screens-grid">
+        <figure class="screen-item">
+          <img src="https://i.postimg.cc/CL9fHRF7/food-ss-1.png" alt="Onboarding & Login" class="zoomable-screen">
+          <figcaption>
+            <strong>Onboarding & Auth</strong>
+            <span>Clean Welcome Login & Account creation</span>
+          </figcaption>
+        </figure>
+         <figure class="screen-item">
+          <img src="https://i.postimg.cc/7YjTM5x1/food-ss-2.png" alt="Onboarding & Login" class="zoomable-screen">
+          <figcaption>
+            <strong>Home & Discovery</strong>
+            <span>Quick food search, featured dishes & easy bottom navigation</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-item">
+          <img src="https://i.postimg.cc/jdBJQDsQ/food-ss-3.png" alt="Category Browsing" class="zoomable-screen">
+          <figcaption>
+            <strong>Category Browsing</strong>
+            <span>2x2 visual grid for Snacks & Main Foods</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-item">
+          <img src="https://i.postimg.cc/3JzDCkKX/food-ss-4.png" alt="Dish & Recipe Info" class="zoomable-screen">
+          <figcaption>
+            <strong>Dish & Recipe Info</strong>
+            <span>Prep time, ratings & step-by-step ingredients</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-item">
+          <img src="https://i.postimg.cc/KvCgr1Zn/food-ss-5.png" alt="Cart Management" class="zoomable-screen">
+          <figcaption>
+            <strong>Cart & Order Selection</strong>
+            <span>1-tap item delete & instant single-item buy action</span>
+          </figcaption>
+        </figure>
+
+        <figure class="screen-item">
+          <img src="https://i.postimg.cc/DyRbdS2X/food-ss-6.png" alt="User Profile" class="zoomable-screen">
+          <figcaption>
+            <strong>Checkout & Payment</strong>
+            <span>Simple delivery address form & fast UPI/Card payment</span>
+          </figcaption>
+        </figure>
+         <figure class="screen-item">
+          <img src="https://i.postimg.cc/ncNQYXHq/food-ss-7.png" alt="User Profile" class="zoomable-screen">
+          <figcaption>
+            <strong>Order Confirmation</strong>
+            <span>Instant order success status, Order ID & live delivery ETA</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 07. Before & After -->
+    <section class="content-section">
+      <h2>07. Before & After (Usability Improvements)</h2>
+      <div class="grid-2">
+        <div class="clean-card">
+          <span class="ba-badge before">BEFORE (Initial Wireframe)</span>
+          <h3>Text-Heavy List View</h3>
+          <ul>
+            <li>Dishes were stacked in long vertical text lists without category separation.</li>
+            <li>Ingredients and prep time required opening 2 separate sub-pages.</li>
+            <li>Cart removal needed a multi-step confirmation popup.</li>
+          </ul>
+        </div>
+
+        <div class="clean-card accent-border">
+          <span class="ba-badge after">AFTER (Final High-Fidelity UI)</span>
+          <h3>Visual 2x2 Grid & Direct Actions</h3>
+          <ul>
+            <li>Grouped dishes into scannable 2x2 image cards with bold labels.</li>
+            <li>Combined prep time, rating, and ingredients onto a single dish detail view.</li>
+            <li>Added direct 1-tap red "Delete" buttons below each cart item.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Final Solution & Learnings -->
+    <section class="content-section">
+      <h2>08. Final Solution & Learnings</h2>
+      <div class="grid-3">
+        <div class="clean-card">
+          <h3>🎯 Final Outcome</h3>
+          <p class="stat-desc">
+            Delivered a complete 17-screen interactive prototype in Figma that cuts dish discovery time in half with a warm, culturally relatable UI.
+          </p>
+        </div>
+
+        <div class="clean-card">
+          <h3>💡 Key UX Learning</h3>
+          <p class="stat-desc">
+            Visual hierarchy matters more than adding extra features—showing prep time and ingredients upfront builds immediate user trust.
+          </p>
+        </div>
+
+        <div class="clean-card">
+          <h3>🚀 Next Steps</h3>
+          <p class="stat-desc">
+            Conduct usability testing with 10+ new users and add live order tracking map animations in the next iteration.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Figma CTA -->
+    
+    </section>
+
+  </main>
+
+  <!-- Lightbox Zoom Modal -->
+  <div class="screen-modal" id="screen-modal">
+    <span class="close-modal" id="close-modal">&times;</span>
+    <img class="modal-img" id="modal-img" alt="Enlarged Screen">
+  </div>
+
+  <script>
+    // 1. Dark / Light Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+
+if (localStorage.getItem('theme') === 'light') {
+  document.body.classList.add('light-theme');
+  if (themeToggle) themeToggle.textContent = '☀️';
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    const isLight = document.body.classList.contains('light-theme');
+    themeToggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+}
+
+// 2. Food App Color Palette Copy (#F97316, #FACC15, etc.)
+document.querySelectorAll('.color-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const hex = chip.getAttribute('data-color');
+    const label = chip.querySelector('strong');
+    navigator.clipboard.writeText(hex);
+    label.textContent = 'Copied!';
+    setTimeout(() => {
+      label.textContent = hex;
+    }, 1100);
+  });
+});
+
+// 3. Food App Screens Zoom Modal
+const modal = document.getElementById('screen-modal');
+const modalImg = document.getElementById('modal-img');
+const closeBtn = document.getElementById('close-modal');
+
+document.querySelectorAll('.zoomable-screen').forEach(img => {
+  img.addEventListener('click', () => {
+    modalImg.src = img.src;
+    modal.classList.add('open');
+  });
+});
+
+if (closeBtn) {
+  closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+}
+
+if (modal) {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+    modal.classList.remove('open');
+  }
+});
+
+  </script>
+</body>
+</html>
+
